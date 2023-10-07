@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Kids Lab — Workshop DIY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-display: 'Fredoka', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --font-arabic: 'Amiri', serif;
+  --sidebar-w: 260px;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.12);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.18);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="rocket"] {
+  --bg-primary: #0f0f1a;--bg-secondary: #1a1a2e;--bg-card: #16213e;--bg-sidebar: #0a0a15;
+  --text-primary: #e8e8f0;--text-secondary: #a0a0c0;
+  --accent: #ff6b35;--accent-hover: #ff8c5a;--accent-glow: rgba(255,107,53,0.3);
+  --badge-bg: rgba(255,107,53,0.15);--border: rgba(255,255,255,0.08);
+  --success: #4ade80;--warning: #fbbf24;--info: #60a5fa;
+  --cat-1:#ff6b35;--cat-2:#06b6d4;--cat-3:#a78bfa;--cat-4:#f472b6;
+  --cat-5:#34d399;--cat-6:#fbbf24;--cat-7:#f87171;--cat-8:#818cf8;
+  --cat-9:#2dd4bf;--cat-10:#fb923c;--cat-11:#c084fc;--cat-12:#38bdf8;
+  --terminal-bg: #0d1117;--terminal-text: #58a6ff;--terminal-prompt: #ff6b35;
+}
+[data-theme="ocean"] {
+  --bg-primary:#0a1628;--bg-secondary:#0f2240;--bg-card:#132d50;--bg-sidebar:#071020;
+  --text-primary:#e0f0ff;--text-secondary:#7eb8e0;
+  --accent:#00d4ff;--accent-hover:#33ddff;--accent-glow:rgba(0,212,255,0.3);
+  --badge-bg:rgba(0,212,255,0.15);--border:rgba(0,212,255,0.12);
+  --success:#00e5a0;--warning:#ffca28;--info:#42a5f5;
+  --cat-1:#00d4ff;--cat-2:#00e5a0;--cat-3:#ff7eb3;--cat-4:#ffd740;
+  --cat-5:#7c4dff;--cat-6:#00bfa5;--cat-7:#ff6e40;--cat-8:#448aff;
+  --cat-9:#69f0ae;--cat-10:#ff80ab;--cat-11:#b388ff;--cat-12:#18ffff;
+  --terminal-bg:#06101f;--terminal-text:#00d4ff;--terminal-prompt:#00e5a0;
+}
+[data-theme="sun"] {
+  --bg-primary:#fffbf0;--bg-secondary:#fff5e0;--bg-card:#ffffff;--bg-sidebar:#fff0cc;
+  --text-primary:#2d1b00;--text-secondary:#8b6914;
+  --accent:#f59e0b;--accent-hover:#d97706;--accent-glow:rgba(245,158,11,0.25);
+  --badge-bg:rgba(245,158,11,0.12);--border:rgba(180,130,30,0.15);
+  --success:#16a34a;--warning:#ea580c;--info:#2563eb;
+  --cat-1:#f59e0b;--cat-2:#ea580c;--cat-3:#7c3aed;--cat-4:#db2777;
+  --cat-5:#059669;--cat-6:#dc2626;--cat-7:#2563eb;--cat-8:#9333ea;
+  --cat-9:#0891b2;--cat-10:#ca8a04;--cat-11:#be185d;--cat-12:#4f46e5;
+  --terminal-bg:#1e1e2e;--terminal-text:#f59e0b;--terminal-prompt:#ea580c;
+}
+[data-theme="forest"] {
+  --bg-primary:#0b1a0f;--bg-secondary:#132618;--bg-card:#1a3322;--bg-sidebar:#071210;
+  --text-primary:#d4f0d4;--text-secondary:#7eb87e;
+  --accent:#4ade80;--accent-hover:#6ee7a0;--accent-glow:rgba(74,222,128,0.3);
+  --badge-bg:rgba(74,222,128,0.15);--border:rgba(74,222,128,0.12);
+  --success:#4ade80;--warning:#fbbf24;--info:#60a5fa;
+  --cat-1:#4ade80;--cat-2:#2dd4bf;--cat-3:#a78bfa;--cat-4:#fb923c;
+  --cat-5:#f472b6;--cat-6:#38bdf8;--cat-7:#fbbf24;--cat-8:#c084fc;
+  --cat-9:#34d399;--cat-10:#f87171;--cat-11:#818cf8;--cat-12:#22d3ee;
+  --terminal-bg:#050e08;--terminal-text:#4ade80;--terminal-prompt:#2dd4bf;
+}
+[data-theme="moon"] {
+  --bg-primary:#111827;--bg-secondary:#1f2937;--bg-card:#283548;--bg-sidebar:#0c1220;
+  --text-primary:#e5e7eb;--text-secondary:#9ca3af;
+  --accent:#a78bfa;--accent-hover:#c4b5fd;--accent-glow:rgba(167,139,250,0.3);
+  --badge-bg:rgba(167,139,250,0.15);--border:rgba(167,139,250,0.12);
+  --success:#4ade80;--warning:#fbbf24;--info:#60a5fa;
+  --cat-1:#a78bfa;--cat-2:#f472b6;--cat-3:#60a5fa;--cat-4:#fbbf24;
+  --cat-5:#34d399;--cat-6:#f87171;--cat-7:#818cf8;--cat-8:#fb923c;
+  --cat-9:#2dd4bf;--cat-10:#c084fc;--cat-11:#38bdf8;--cat-12:#4ade80;
+  --terminal-bg:#080d15;--terminal-text:#a78bfa;--terminal-prompt:#f472b6;
+}
+[data-theme="lightning"] {
+  --bg-primary:#120a20;--bg-secondary:#1a1030;--bg-card:#221842;--bg-sidebar:#0d0818;
+  --text-primary:#f0e8ff;--text-secondary:#b09fd4;
+  --accent:#facc15;--accent-hover:#fde047;--accent-glow:rgba(250,204,21,0.3);
+  --badge-bg:rgba(250,204,21,0.15);--border:rgba(250,204,21,0.12);
+  --success:#4ade80;--warning:#fb923c;--info:#818cf8;
+  --cat-1:#facc15;--cat-2:#818cf8;--cat-3:#f472b6;--cat-4:#4ade80;
+  --cat-5:#38bdf8;--cat-6:#f87171;--cat-7:#a78bfa;--cat-8:#2dd4bf;
+  --cat-9:#fb923c;--cat-10:#c084fc;--cat-11:#60a5fa;--cat-12:#34d399;
+  --terminal-bg:#0a0515;--terminal-text:#facc15;--terminal-prompt:#818cf8;
+}
+[data-theme="fire"] {
+  --bg-primary:#1a0a0a;--bg-secondary:#2d1212;--bg-card:#3d1818;--bg-sidebar:#120606;
+  --text-primary:#ffe8e0;--text-secondary:#d49080;
+  --accent:#ef4444;--accent-hover:#f87171;--accent-glow:rgba(239,68,68,0.3);
+  --badge-bg:rgba(239,68,68,0.15);--border:rgba(239,68,68,0.12);
+  --success:#4ade80;--warning:#fbbf24;--info:#60a5fa;
+  --cat-1:#ef4444;--cat-2:#fb923c;--cat-3:#fbbf24;--cat-4:#4ade80;
+  --cat-5:#60a5fa;--cat-6:#a78bfa;--cat-7:#f472b6;--cat-8:#2dd4bf;
+  --cat-9:#818cf8;--cat-10:#38bdf8;--cat-11:#c084fc;--cat-12:#34d399;
+  --terminal-bg:#0f0505;--terminal-text:#ef4444;--terminal-prompt:#fb923c;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);min-height:100vh;overflow-x:hidden;transition:background var(--transition),color var(--transition)}
+[dir="rtl"] body{font-family:var(--font-arabic),var(--font-body)}
+[dir="rtl"] .sidebar{left:auto;right:0}
+[dir="rtl"] .main-content{margin-left:0;margin-right:var(--sidebar-w)}
+[dir="rtl"] .hamburger{left:auto;right:16px}
+a{color:var(--accent);text-decoration:none}
+button{cursor:pointer;font-family:inherit}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg-secondary)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+.sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:var(--bg-sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:transform var(--transition);overflow-y:auto}
+[dir="rtl"] .sidebar{border-right:none;border-left:1px solid var(--border)}
+.sidebar.closed{transform:translateX(-100%)}
+[dir="rtl"] .sidebar.closed{transform:translateX(100%)}
+.sidebar-header{padding:20px;text-align:center;border-bottom:1px solid var(--border)}
+.sidebar-logo{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--accent)}
+.sidebar-logo span{font-size:0.75rem;display:block;color:var(--text-secondary);font-family:var(--font-body);margin-top:2px}
+.sidebar-nav{flex:1;padding:12px}
+.nav-section-title{font-size:0.65rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-secondary);padding:12px 12px 6px;font-weight:700}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);color:var(--text-secondary);font-size:0.85rem;font-weight:600;transition:all var(--transition);border:none;background:none;width:100%;text-align:left}
+[dir="rtl"] .nav-item{text-align:right}
+.nav-item:hover,.nav-item.active{background:var(--accent-glow);color:var(--accent)}
+.nav-item .icon{font-size:1.1rem;width:24px;text-align:center}
+.nav-item .badge{margin-left:auto;background:var(--badge-bg);color:var(--accent);font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:700}
+[dir="rtl"] .nav-item .badge{margin-left:0;margin-right:auto}
+.sidebar-footer{padding:12px;border-top:1px solid var(--border)}
+.quest-box{background:var(--bg-card);border-radius:var(--radius-sm);padding:14px;margin:8px 12px}
+.quest-title{font-size:0.75rem;font-weight:700;color:var(--accent);margin-bottom:6px}
+.quest-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.quest-fill{height:100%;background:var(--accent);border-radius:3px;transition:width 0.5s ease}
+.quest-label{font-size:0.65rem;color:var(--text-secondary);margin-top:4px}
+
+.topbar{position:sticky;top:0;z-index:90;padding:12px 24px;background:var(--bg-primary);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;backdrop-filter:blur(10px)}
+.hamburger{display:none;background:none;border:none;color:var(--text-primary);font-size:1.4rem;padding:4px}
+.search-box{flex:1;max-width:400px;position:relative}
+.search-box input{width:100%;padding:8px 14px 8px 36px;border-radius:20px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);font-size:0.85rem;font-family:inherit;transition:border var(--transition)}
+.search-box input:focus{outline:none;border-color:var(--accent)}
+.search-box .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-size:0.9rem}
+[dir="rtl"] .search-box input{padding:8px 36px 8px 14px}
+[dir="rtl"] .search-box .search-icon{left:auto;right:12px}
+.topbar-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+[dir="rtl"] .topbar-actions{margin-left:0;margin-right:auto}
+.theme-btn,.lang-btn{padding:5px 10px;border-radius:16px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);font-size:0.75rem;font-weight:600;transition:all var(--transition)}
+.theme-btn:hover,.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+.theme-btn.active,.lang-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.main-content{margin-left:var(--sidebar-w);min-height:100vh;transition:margin var(--transition)}
+
+.hero{padding:48px 32px;text-align:center;background:linear-gradient(135deg,var(--bg-secondary) 0%,var(--bg-primary) 100%);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at center,var(--accent-glow) 0%,transparent 60%);opacity:0.4;pointer-events:none}
+.hero-icon{font-size:3.5rem;margin-bottom:12px;position:relative}
+.hero h1{font-family:var(--font-display);font-size:2.2rem;font-weight:700;margin-bottom:8px;position:relative}
+.hero h1 .accent{color:var(--accent)}
+.hero p{color:var(--text-secondary);font-size:1rem;max-width:500px;margin:0 auto;position:relative}
+.hero-stats{display:flex;justify-content:center;gap:32px;margin-top:24px;position:relative}
+.hero-stat{text-align:center}
+.hero-stat .num{font-family:var(--font-display);font-size:1.8rem;font-weight:700;color:var(--accent)}
+.hero-stat .lbl{font-size:0.7rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px}
+
+.section{padding:32px 24px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:12px;border-bottom:2px solid var(--border)}
+.section-icon{font-size:1.5rem}
+.section-title{font-family:var(--font-display);font-size:1.4rem;font-weight:700}
+.section-count{font-size:0.75rem;color:var(--text-secondary);background:var(--badge-bg);padding:2px 10px;border-radius:10px}
+
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.cmd-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;transition:all var(--transition);overflow:hidden}
+.cmd-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 30px var(--accent-glow)}
+.cmd-card .card-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.cmd-card .card-icon{width:36px;height:36px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.cmd-card .card-title{font-family:var(--font-display);font-size:1rem;font-weight:600}
+.cmd-card .card-desc{font-size:0.82rem;color:var(--text-secondary);line-height:1.5;margin-bottom:14px}
+.cmd-code{background:var(--terminal-bg);border-radius:var(--radius-sm);padding:12px 14px;font-family:'Courier New',monospace;font-size:0.8rem;color:var(--terminal-text);position:relative;margin-bottom:10px;border:1px solid var(--border);overflow-x:auto;white-space:pre}
+.cmd-code .prompt{color:var(--terminal-prompt)}
+.copy-btn{position:absolute;top:6px;right:6px;padding:3px 8px;border-radius:4px;background:var(--border);border:none;color:var(--text-secondary);font-size:0.65rem;opacity:0;transition:opacity var(--transition)}
+.cmd-code:hover .copy-btn{opacity:1}
+.copy-btn:hover{background:var(--accent);color:#fff}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:0.65rem;padding:2px 8px;border-radius:10px;background:var(--badge-bg);color:var(--accent);font-weight:600}
+.card-output{margin-top:10px;background:var(--bg-secondary);border-radius:var(--radius-sm);padding:10px 12px;font-size:0.78rem;color:var(--text-secondary);border-left:3px solid var(--accent);max-height:120px;overflow-y:auto;line-height:1.5}
+[dir="rtl"] .card-output{border-left:none;border-right:3px solid var(--accent)}
+.card-actions{display:flex;gap:8px;margin-top:12px}
+.try-btn{padding:6px 14px;border-radius:var(--radius-sm);font-size:0.75rem;font-weight:700;border:none;transition:all var(--transition);background:var(--accent);color:#fff}
+.try-btn:hover{background:var(--accent-hover);transform:scale(1.03)}
+
+.terminal-section{padding:24px}
+.terminal{background:var(--terminal-bg);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;max-width:800px;margin:0 auto;box-shadow:var(--shadow-lg)}
+.terminal-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:rgba(255,255,255,0.05);border-bottom:1px solid var(--border)}
+.terminal-dot{width:12px;height:12px;border-radius:50%}
+.terminal-dot.r{background:#ff5f57}.terminal-dot.y{background:#febc2e}.terminal-dot.g{background:#28c840}
+.terminal-title{flex:1;text-align:center;font-size:0.75rem;color:var(--text-secondary);font-family:'Courier New',monospace}
+.terminal-body{padding:16px;min-height:300px;max-height:500px;overflow-y:auto;font-family:'Courier New',monospace;font-size:0.82rem;line-height:1.6;color:var(--terminal-text)}
+.terminal-line{margin-bottom:4px;white-space:pre-wrap;word-break:break-all}
+.terminal-line.output{color:var(--text-secondary)}
+.terminal-line.success{color:var(--success)}
+.terminal-line.error{color:#f87171}
+.terminal-line.info{color:var(--info)}
+.terminal-input-line{display:flex;align-items:center}
+.terminal-prompt-text{color:var(--terminal-prompt);margin-right:8px;white-space:nowrap}
+[dir="rtl"] .terminal-prompt-text{margin-right:0;margin-left:8px}
+.terminal-input{flex:1;background:none;border:none;color:var(--terminal-text);font-family:'Courier New',monospace;font-size:0.82rem;outline:none;caret-color:var(--accent)}
+
+.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:0 24px 32px}
+.badge-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;transition:all var(--transition);opacity:0.5}
+.badge-card.earned{opacity:1;border-color:var(--accent)}
+.badge-card .badge-icon{font-size:2rem;margin-bottom:6px}
+.badge-card .badge-name{font-family:var(--font-display);font-size:0.8rem;font-weight:600}
+.badge-card .badge-req{font-size:0.65rem;color:var(--text-secondary);margin-top:4px}
+
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  [dir="rtl"] .sidebar{transform:translateX(100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main-content{margin-left:0!important;margin-right:0!important}
+  .hamburger{display:block}
+  .hero h1{font-size:1.6rem}
+  .hero-stats{gap:16px}
+  .cards-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .topbar-actions{gap:4px}
+  .theme-btn,.lang-btn{padding:4px 7px;font-size:0.65rem}
+  .hero{padding:32px 16px}
+  .section{padding:20px 16px}
+}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.cmd-card{animation:fadeInUp 0.4s ease backwards}
+.cmd-card:nth-child(2){animation-delay:0.05s}
+.cmd-card:nth-child(3){animation-delay:0.1s}
+.cmd-card:nth-child(4){animation-delay:0.15s}
+.cmd-card:nth-child(5){animation-delay:0.2s}
+.cmd-card:nth-child(6){animation-delay:0.25s}
+
+.section[data-section]{display:none}
+.section[data-section].visible{display:block}
+.terminal-section{display:none}
+.terminal-section.visible{display:block}
+.badges-section{display:none}
+.badges-section.visible{display:block}
+</style>
+</head>
+<body data-theme="rocket">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      🐙 GitHub Kids Lab
+      <span>Workshop DIY</span>
+    </div>
+  </div>
+  <div class="quest-box">
+    <div class="quest-title" data-i18n="quest">🏆 Quest Progress</div>
+    <div class="quest-bar"><div class="quest-fill" id="questFill" style="width:0%"></div></div>
+    <div class="quest-label" id="questLabel">0 / 0</div>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav"></nav>
+  <div class="sidebar-footer">
+    <button class="nav-item" onclick="showSection('terminal')" data-nav="terminal">
+      <span class="icon">💻</span> <span data-i18n="terminal">Terminal</span>
+    </button>
+    <button class="nav-item" onclick="showSection('badges')" data-nav="badges">
+      <span class="icon">🏅</span> <span data-i18n="badges_nav">Badges</span>
+    </button>
+  </div>
+</aside>
+
+<div class="topbar" id="topbar">
+  <button class="hamburger" onclick="toggleSidebar()">☰</button>
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" data-i18n-placeholder="search" placeholder="Search commands..." oninput="filterCards(this.value)">
+  </div>
+  <div class="topbar-actions">
+    <button class="theme-btn" onclick="cycleTheme()" id="themeBtn">🎨</button>
+    <button class="lang-btn" onclick="setLang('en')" data-lang="en">🇬🇧</button>
+    <button class="lang-btn" onclick="setLang('fr')" data-lang="fr">🇫🇷</button>
+    <button class="lang-btn" onclick="setLang('ar')" data-lang="ar">🇸🇦</button>
+  </div>
+</div>
+
+<main class="main-content" id="mainContent">
+  <section class="hero" id="heroSection">
+    <div class="hero-icon">🐙</div>
+    <h1 data-i18n="hero_title"><span class="accent">GitHub</span> Kids Lab</h1>
+    <p data-i18n="hero_desc">Learn Git & GitHub — from your first commit to GitHub Actions!</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" id="totalCmds">0</div><div class="lbl" data-i18n="commands">Commands</div></div>
+      <div class="hero-stat"><div class="num" id="totalCats">0</div><div class="lbl" data-i18n="categories">Categories</div></div>
+      <div class="hero-stat"><div class="num" id="totalBadges">0</div><div class="lbl" data-i18n="badges">Badges</div></div>
+    </div>
+  </section>
+  <div id="sectionsContainer"></div>
+
+  <section class="terminal-section" data-section="terminal">
+    <div class="section-header">
+      <span class="section-icon">💻</span>
+      <span class="section-title" data-i18n="terminal_title">Interactive Terminal</span>
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dot r"></div><div class="terminal-dot y"></div><div class="terminal-dot g"></div>
+        <div class="terminal-title">github-kid@workshop ~ $</div>
+      </div>
+      <div class="terminal-body" id="terminalBody">
+        <div class="terminal-line info">Welcome to GitHub Kids Lab Terminal! 🐙</div>
+        <div class="terminal-line info">Type 'help' for available commands, 'clear' to reset.</div>
+        <div class="terminal-line">&nbsp;</div>
+        <div class="terminal-input-line">
+          <span class="terminal-prompt-text">github-kid $</span>
+          <input class="terminal-input" id="terminalInput" autofocus spellcheck="false" onkeydown="handleTerminal(event)">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="badges-section" data-section="badges">
+    <div class="section-header" style="padding:0 24px 12px;">
+      <span class="section-icon">🏅</span>
+      <span class="section-title" data-i18n="badges_title">Your Badges</span>
+    </div>
+    <div class="badges-grid" id="badgesGrid"></div>
+  </section>
+</main>
+
+<script>
+const THEMES=["rocket","ocean","sun","forest","moon","lightning","fire"];
+let currentTheme=0, currentLang="en", visitedCmds=new Set(), termHistory=[], termHistIdx=-1, terminalCmdCount=0;
+
+const I18N={
+  en:{quest:"🏆 Quest Progress",terminal:"Terminal",badges_nav:"Badges",search:"Search commands...",
+    hero_title:'<span class="accent">GitHub</span> Kids Lab',hero_desc:"Learn Git & GitHub — from your first commit to GitHub Actions!",
+    commands:"Commands",categories:"Categories",badges:"Badges",
+    terminal_title:"Interactive Terminal",badges_title:"Your Badges",
+    try_it:"▶ Try it",copy:"Copy",copied:"Copied!",output:"Output:",hint:"💡 Hint:",fun_fact:"🎉 Fun Fact:"},
+  fr:{quest:"🏆 Progression",terminal:"Terminal",badges_nav:"Badges",search:"Chercher...",
+    hero_title:'<span class="accent">GitHub</span> Kids Lab',hero_desc:"Apprends Git & GitHub — de ton premier commit aux GitHub Actions !",
+    commands:"Commandes",categories:"Catégories",badges:"Badges",
+    terminal_title:"Terminal Interactif",badges_title:"Tes Badges",
+    try_it:"▶ Essayer",copy:"Copier",copied:"Copié !",output:"Résultat :",hint:"💡 Astuce :",fun_fact:"🎉 Le savais-tu ?"},
+  ar:{quest:"🏆 تقدم المهمة",terminal:"الطرفية",badges_nav:"الشارات",search:"بحث...",
+    hero_title:'<span class="accent">GitHub</span> مختبر الأطفال',hero_desc:"تعلم Git و GitHub — من أول commit إلى GitHub Actions!",
+    commands:"أوامر",categories:"فئات",badges:"شارات",
+    terminal_title:"الطرفية التفاعلية",badges_title:"شاراتك",
+    try_it:"▶ جرّب",copy:"نسخ",copied:"تم النسخ!",output:"النتيجة:",hint:"💡 تلميح:",fun_fact:"🎉 هل تعلم؟"}
+};
+
+const CATEGORIES=[
+  {id:"basics",icon:"📦",name:{en:"Git Basics",fr:"Bases de Git",ar:"أساسيات Git"},commands:[
+    {name:"git init",desc:{en:"Create a new Git repository in the current folder.",fr:"Créer un nouveau dépôt Git dans le dossier actuel.",ar:"إنشاء مستودع Git جديد في المجلد الحالي."},code:"git init",output:"Initialized empty Git repository in /home/user/project/.git/",hint:{en:"This creates a hidden .git folder that tracks all your changes!",fr:"Cela crée un dossier caché .git qui suit tous tes changements !",ar:"هذا ينشئ مجلد .git مخفي يتتبع كل تغييراتك!"},tags:["beginner","setup"]},
+    {name:"git clone",desc:{en:"Copy an existing GitHub repository to your computer.",fr:"Copier un dépôt GitHub existant sur ton ordinateur.",ar:"نسخ مستودع GitHub موجود إلى جهازك."},code:"git clone https://github.com/user/project.git",output:"Cloning into 'project'...\nremote: Enumerating objects: 142, done.\nremote: Total 142, done.\nReceiving objects: 100% (142/142), done.",hint:{en:"Clone downloads the entire history of a project!",fr:"Clone télécharge tout l'historique d'un projet !",ar:"Clone يحمّل كامل تاريخ المشروع!"},tags:["beginner","remote"]},
+    {name:"git status",desc:{en:"See which files have changed since the last commit.",fr:"Voir quels fichiers ont changé depuis le dernier commit.",ar:"عرض الملفات التي تغيرت منذ آخر commit."},code:"git status",output:"On branch main\nChanges not staged for commit:\n  modified:   index.html\n\nUntracked files:\n  style.css",hint:{en:"Run this often — it's your best friend for knowing what's going on!",fr:"Lance-le souvent — c'est ton meilleur ami pour savoir ce qui se passe !",ar:"شغّله كثيرًا — إنه صديقك الأفضل لمعرفة ما يحدث!"},tags:["beginner","essential"]},
+    {name:"git add",desc:{en:"Stage files to be included in the next commit.",fr:"Préparer les fichiers pour le prochain commit.",ar:"تجهيز الملفات لإضافتها في الـ commit التالي."},code:"git add index.html style.css\n# or add everything:\ngit add .",output:"",hint:{en:"Think of 'add' as putting items in a box before shipping (committing).",fr:"Pense à 'add' comme mettre des objets dans une boîte avant l'envoi.",ar:"فكّر في 'add' كوضع أشياء في صندوق قبل الشحن (commit)."},tags:["beginner","essential"]},
+    {name:"git commit",desc:{en:"Save your staged changes with a message describing what you did.",fr:"Sauvegarder tes changements préparés avec un message.",ar:"حفظ التغييرات المُجهزة مع رسالة تصف ما فعلته."},code:'git commit -m "Add homepage and styles"',output:"[main abc1234] Add homepage and styles\n 2 files changed, 45 insertions(+)",hint:{en:"Write clear messages! Future you will thank present you.",fr:"Écris des messages clairs ! Ton futur toi te remerciera.",ar:"اكتب رسائل واضحة! أنت في المستقبل ستشكر نفسك."},tags:["beginner","essential"]},
+    {name:"git log",desc:{en:"View the history of commits in the repository.",fr:"Voir l'historique des commits dans le dépôt.",ar:"عرض تاريخ الـ commits في المستودع."},code:"git log --oneline",output:"abc1234 Add homepage and styles\ndef5678 Initial commit\n789abcd Add README",hint:{en:"Use --oneline for a compact view, or --graph to see branches!",fr:"Utilise --oneline pour une vue compacte, ou --graph pour les branches !",ar:"استخدم --oneline لعرض مختصر، أو --graph لرؤية الفروع!"},tags:["beginner","history"]},
+    {name:"git diff",desc:{en:"See exactly what changed in your files line by line.",fr:"Voir exactement ce qui a changé dans tes fichiers ligne par ligne.",ar:"رؤية بالضبط ما تغير في ملفاتك سطرًا بسطر."},code:"git diff",output:"diff --git a/index.html b/index.html\n--- a/index.html\n+++ b/index.html\n@@ -1,3 +1,4 @@\n <html>\n+  <title>My Project</title>\n   <body>",hint:{en:"Green lines (+) are additions, red lines (-) are deletions.",fr:"Les lignes vertes (+) sont des ajouts, les rouges (-) des suppressions.",ar:"الأسطر الخضراء (+) إضافات، والحمراء (-) حذف."},tags:["beginner","review"]},
+    {name:"git rm",desc:{en:"Remove a file from the repository and stage the deletion.",fr:"Supprimer un fichier du dépôt et préparer la suppression.",ar:"حذف ملف من المستودع وتجهيز عملية الحذف."},code:"git rm old-file.txt",output:"rm 'old-file.txt'",hint:{en:"Unlike regular delete, git rm tells Git to track the removal!",fr:"Contrairement à un simple delete, git rm dit à Git de suivre la suppression !",ar:"بخلاف الحذف العادي، git rm يخبر Git بتتبع عملية الحذف!"},tags:["beginner","files"]},
+  ]},
+  {id:"branching",icon:"🌿",name:{en:"Branching & Merging",fr:"Branches & Fusion",ar:"الفروع والدمج"},commands:[
+    {name:"git branch",desc:{en:"List, create, or delete branches.",fr:"Lister, créer ou supprimer des branches.",ar:"عرض أو إنشاء أو حذف الفروع."},code:"git branch\ngit branch feature-login\ngit branch -d old-branch",output:"* main\n  feature-login\n  bugfix-header",hint:{en:"Branches let you work on features without messing up main!",fr:"Les branches te permettent de travailler sur des fonctionnalités sans casser main !",ar:"الفروع تتيح لك العمل على ميزات دون إفساد main!"},tags:["essential","branching"]},
+    {name:"git checkout",desc:{en:"Switch between branches or restore files.",fr:"Basculer entre les branches ou restaurer des fichiers.",ar:"التبديل بين الفروع أو استعادة الملفات."},code:"git checkout feature-login\ngit checkout -b new-feature",output:"Switched to branch 'feature-login'",hint:{en:"Use -b to create AND switch to a new branch in one step!",fr:"Utilise -b pour créer ET basculer vers une nouvelle branche en une étape !",ar:"استخدم -b لإنشاء والتبديل إلى فرع جديد في خطوة واحدة!"},tags:["essential","branching"]},
+    {name:"git switch",desc:{en:"Modern way to switch branches (simpler than checkout).",fr:"Façon moderne de changer de branche (plus simple que checkout).",ar:"الطريقة الحديثة لتبديل الفروع (أبسط من checkout)."},code:"git switch main\ngit switch -c new-feature",output:"Switched to branch 'main'",hint:{en:"git switch was added to make branch switching less confusing!",fr:"git switch a été ajouté pour simplifier le changement de branche !",ar:"git switch أُضيف لتبسيط عملية تبديل الفروع!"},tags:["modern","branching"]},
+    {name:"git merge",desc:{en:"Combine changes from one branch into another.",fr:"Combiner les changements d'une branche dans une autre.",ar:"دمج التغييرات من فرع في فرع آخر."},code:"git checkout main\ngit merge feature-login",output:"Updating abc1234..def5678\nFast-forward\n login.html | 25 ++++++++++\n 1 file changed, 25 insertions(+)",hint:{en:"Always merge into main from a feature branch, not the other way!",fr:"Fusionne toujours dans main depuis une branche de fonctionnalité !",ar:"ادمج دائمًا في main من فرع الميزة، وليس العكس!"},tags:["essential","merging"]},
+    {name:"git rebase",desc:{en:"Replay your commits on top of another branch for a cleaner history.",fr:"Rejouer tes commits au-dessus d'une autre branche pour un historique plus propre.",ar:"إعادة تشغيل commits فوق فرع آخر لتاريخ أنظف."},code:"git checkout feature-login\ngit rebase main",output:"Successfully rebased and updated refs/heads/feature-login.",hint:{en:"Rebase makes history linear — great for clean pull requests!",fr:"Rebase rend l'historique linéaire — parfait pour des pull requests propres !",ar:"Rebase يجعل التاريخ خطيًا — ممتاز لطلبات سحب نظيفة!"},tags:["intermediate","history"]},
+    {name:"git cherry-pick",desc:{en:"Apply a specific commit from another branch.",fr:"Appliquer un commit spécifique d'une autre branche.",ar:"تطبيق commit محدد من فرع آخر."},code:"git cherry-pick abc1234",output:"[main xyz9876] Fix login button\n 1 file changed, 3 insertions(+), 1 deletion(-)",hint:{en:"Cherry-pick is like copying one specific change without merging everything!",fr:"Cherry-pick c'est comme copier un changement spécifique sans tout fusionner !",ar:"Cherry-pick مثل نسخ تغيير واحد محدد دون دمج كل شيء!"},tags:["intermediate","selective"]},
+    {name:"git stash",desc:{en:"Temporarily save uncommitted changes to work on something else.",fr:"Sauvegarder temporairement les changements non commités.",ar:"حفظ التغييرات غير المُرسلة مؤقتًا للعمل على شيء آخر."},code:"git stash\ngit stash pop\ngit stash list",output:"Saved working directory and index state WIP on main: abc1234",hint:{en:"Stash is like a pocket — stuff your changes in, do other work, then pull them out!",fr:"Stash c'est comme une poche — range tes changements, travaille, puis ressors-les !",ar:"Stash مثل جيب — ضع تغييراتك فيه، اعمل شيء آخر، ثم أخرجها!"},tags:["intermediate","workflow"]},
+  ]},
+  {id:"remote",icon:"🌐",name:{en:"Remote & Sync",fr:"Distant & Sync",ar:"البعيد والمزامنة"},commands:[
+    {name:"git remote",desc:{en:"Manage connections to remote repositories on GitHub.",fr:"Gérer les connexions aux dépôts distants sur GitHub.",ar:"إدارة الاتصالات بالمستودعات البعيدة على GitHub."},code:"git remote -v\ngit remote add origin https://github.com/user/project.git",output:"origin  https://github.com/user/project.git (fetch)\norigin  https://github.com/user/project.git (push)",hint:{en:"'origin' is just a nickname for your GitHub repository URL!",fr:"'origin' est juste un surnom pour l'URL de ton dépôt GitHub !",ar:"'origin' مجرد اسم مستعار لعنوان URL لمستودعك على GitHub!"},tags:["essential","remote"]},
+    {name:"git push",desc:{en:"Upload your local commits to GitHub.",fr:"Envoyer tes commits locaux vers GitHub.",ar:"رفع commits المحلية إلى GitHub."},code:"git push origin main\ngit push -u origin feature-login",output:"Enumerating objects: 5, done.\nWriting objects: 100% (3/3), 425 bytes\nTo https://github.com/user/project.git\n   abc1234..def5678  main -> main",hint:{en:"Use -u the first time to set upstream tracking for a new branch!",fr:"Utilise -u la première fois pour configurer le suivi d'une nouvelle branche !",ar:"استخدم -u أول مرة لتعيين تتبع upstream لفرع جديد!"},tags:["essential","sync"]},
+    {name:"git pull",desc:{en:"Download and merge changes from GitHub to your local repo.",fr:"Télécharger et fusionner les changements depuis GitHub.",ar:"تحميل ودمج التغييرات من GitHub إلى مستودعك المحلي."},code:"git pull origin main",output:"remote: Enumerating objects: 3, done.\nUpdating abc1234..def5678\nFast-forward\n README.md | 2 ++\n 1 file changed, 2 insertions(+)",hint:{en:"Pull = fetch + merge. Always pull before you start working!",fr:"Pull = fetch + merge. Fais toujours un pull avant de travailler !",ar:"Pull = fetch + merge. اسحب دائمًا قبل بدء العمل!"},tags:["essential","sync"]},
+    {name:"git fetch",desc:{en:"Download changes from GitHub without merging them.",fr:"Télécharger les changements depuis GitHub sans les fusionner.",ar:"تحميل التغييرات من GitHub دون دمجها."},code:"git fetch origin",output:"remote: Enumerating objects: 5, done.\nFrom https://github.com/user/project.git\n   abc1234..def5678  main -> origin/main",hint:{en:"Fetch is safe — it downloads but doesn't change your files!",fr:"Fetch est sûr — il télécharge mais ne modifie pas tes fichiers !",ar:"Fetch آمن — يحمّل لكن لا يغير ملفاتك!"},tags:["intermediate","sync"]},
+    {name:"git push --force-with-lease",desc:{en:"Force push safely — only if nobody else pushed changes.",fr:"Push forcé sécurisé — seulement si personne d'autre n'a poussé.",ar:"رفع قسري آمن — فقط إذا لم يرفع أحد آخر تغييرات."},code:"git push --force-with-lease origin feature-branch",output:"To https://github.com/user/project.git\n + abc1234...def5678 feature-branch -> feature-branch (forced update)",hint:{en:"Safer than --force because it checks for others' changes first!",fr:"Plus sûr que --force car il vérifie d'abord les changements des autres !",ar:"أكثر أمانًا من --force لأنه يتحقق من تغييرات الآخرين أولاً!"},tags:["advanced","safety"]},
+  ]},
+  {id:"pull-requests",icon:"🔀",name:{en:"Pull Requests",fr:"Pull Requests",ar:"طلبات السحب"},commands:[
+    {name:"GitHub CLI: Create PR",desc:{en:"Create a pull request directly from the terminal using GitHub CLI.",fr:"Créer une pull request depuis le terminal avec GitHub CLI.",ar:"إنشاء طلب سحب مباشرة من الطرفية باستخدام GitHub CLI."},code:'gh pr create \\\n  --title "Add login page" \\\n  --body "Implements user login with form validation" \\\n  --base main \\\n  --head feature-login',output:"Creating pull request for feature-login into main\n\nhttps://github.com/user/project/pull/1",hint:{en:"GitHub CLI (gh) lets you manage PRs without leaving the terminal!",fr:"GitHub CLI (gh) te permet de gérer les PR sans quitter le terminal !",ar:"GitHub CLI (gh) يتيح لك إدارة PR دون مغادرة الطرفية!"},tags:["github","workflow"]},
+    {name:"gh pr list",desc:{en:"View all open pull requests in the repository.",fr:"Voir toutes les pull requests ouvertes dans le dépôt.",ar:"عرض جميع طلبات السحب المفتوحة في المستودع."},code:"gh pr list\ngh pr list --state merged\ngh pr list --author @me",output:"#3  Fix navbar overflow     feature-nav    OPEN\n#2  Add dark mode            feature-dark   OPEN\n#1  Add login page           feature-login  MERGED",hint:{en:"Filter by state, author, label, or assignee to find what you need!",fr:"Filtre par état, auteur, label ou assigné pour trouver ce que tu cherches !",ar:"فلتر بالحالة أو المؤلف أو التصنيف للعثور على ما تحتاجه!"},tags:["github","review"]},
+    {name:"gh pr checkout",desc:{en:"Check out a pull request locally to test or review it.",fr:"Récupérer une pull request localement pour la tester ou la réviser.",ar:"سحب طلب سحب محليًا لاختباره أو مراجعته."},code:"gh pr checkout 3",output:"remote: Enumerating objects: 8, done.\nSwitched to branch 'feature-nav'",hint:{en:"Test someone's PR on your machine before approving it!",fr:"Teste la PR de quelqu'un sur ta machine avant de l'approuver !",ar:"اختبر PR شخص ما على جهازك قبل الموافقة عليها!"},tags:["github","review"]},
+    {name:"gh pr merge",desc:{en:"Merge a pull request from the command line.",fr:"Fusionner une pull request depuis la ligne de commande.",ar:"دمج طلب سحب من سطر الأوامر."},code:"gh pr merge 1 --merge\ngh pr merge 1 --squash\ngh pr merge 1 --rebase",output:"✓ Merged pull request #1 (Add login page)\n✓ Deleted branch feature-login",hint:{en:"--squash combines all commits into one clean commit!",fr:"--squash combine tous les commits en un commit propre !",ar:"--squash يدمج كل commits في commit واحد نظيف!"},tags:["github","merging"]},
+    {name:"Draft Pull Request",desc:{en:"Create a work-in-progress PR that signals you're not done yet.",fr:"Créer une PR en cours de travail signalant que tu n'as pas fini.",ar:"إنشاء PR قيد العمل تشير إلى أنك لم تنتهِ بعد."},code:'gh pr create \\\n  --title "WIP: New dashboard" \\\n  --body "Still working on this" \\\n  --draft',output:"Creating pull request for feature-dashboard into main\n\nhttps://github.com/user/project/pull/4 (Draft)",hint:{en:"Draft PRs are perfect for getting early feedback on your work!",fr:"Les PR brouillons sont parfaites pour avoir des retours tôt !",ar:"PR المسودة مثالية للحصول على ملاحظات مبكرة!"},tags:["github","collaboration"]},
+    {name:"PR review comments",desc:{en:"Add review comments and approve or request changes on a PR.",fr:"Ajouter des commentaires de revue et approuver ou demander des changements.",ar:"إضافة تعليقات مراجعة والموافقة أو طلب تغييرات."},code:'gh pr review 3 --approve\ngh pr review 3 --request-changes --body "Please fix the typo on line 42"\ngh pr review 3 --comment --body "Looks great!"',output:"✓ Approved pull request #3",hint:{en:"Always get code reviews — two eyes are better than one!",fr:"Demande toujours des revues de code — deux yeux valent mieux qu'un !",ar:"احصل دائمًا على مراجعات الكود — عينان أفضل من واحدة!"},tags:["github","collaboration"]},
+  ]},
+  {id:"actions",icon:"🚀",name:{en:"GitHub Actions",fr:"GitHub Actions",ar:"GitHub Actions"},commands:[
+    {name:"Workflow basics",desc:{en:"Create a GitHub Actions workflow configuration file.",fr:"Créer un fichier de configuration de workflow GitHub Actions.",ar:"إنشاء ملف تكوين سير عمل GitHub Actions."},code:'# .github/workflows/ci.yml\nname: CI\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm install\n      - run: npm run build',output:"Run npm install\nRun npm run build\n✓ Job build completed successfully",hint:{en:"This YAML file lives in .github/workflows/ and tells GitHub what to do!",fr:"Ce fichier YAML se trouve dans .github/workflows/ et dit à GitHub quoi faire !",ar:"ملف YAML هذا يعيش في .github/workflows/ ويخبر GitHub بما يجب فعله!"},tags:["actions","essential"]},
+    {name:"Run tests",desc:{en:"Automatically run your tests on every push and pull request.",fr:"Exécuter automatiquement tes tests à chaque push et pull request.",ar:"تشغيل اختباراتك تلقائيًا عند كل push وpull request."},code:'jobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 20\n      - run: npm ci\n      - run: npm test',output:"✓ All 42 tests passed!",hint:{en:"actions/setup-node sets up Node.js — there are setup actions for Python, Java, Go too!",fr:"actions/setup-node installe Node.js — il existe des actions pour Python, Java, Go aussi !",ar:"actions/setup-node يُعد Node.js — هناك actions لـ Python وJava وGo أيضًا!"},tags:["actions","testing"]},
+    {name:"Matrix strategy",desc:{en:"Test your code across multiple versions and operating systems.",fr:"Tester ton code sur plusieurs versions et systèmes d'exploitation.",ar:"اختبار كودك عبر إصدارات وأنظمة تشغيل متعددة."},code:'jobs:\n  test:\n    runs-on: ${{ matrix.os }}\n    strategy:\n      matrix:\n        os: [ubuntu-latest, windows-latest, macos-latest]\n        node: [18, 20, 22]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node }}\n      - run: npm test',output:"✓ 9 jobs completed (3 OS × 3 Node versions)",hint:{en:"Matrix testing runs 9 combinations automatically — bugs can't hide!",fr:"Le test matriciel lance 9 combinaisons automatiquement — les bugs ne peuvent pas se cacher !",ar:"الاختبار المصفوفي يشغل 9 تركيبات تلقائيًا — لا يمكن للأخطاء الاختباء!"},tags:["actions","advanced"]},
+    {name:"Secrets & variables",desc:{en:"Store sensitive data like API keys securely in GitHub Actions.",fr:"Stocker des données sensibles comme les clés API en toute sécurité.",ar:"تخزين البيانات الحساسة مثل مفاتيح API بأمان."},code:'jobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: ./deploy.sh\n        env:\n          API_KEY: ${{ secrets.API_KEY }}\n          DEPLOY_URL: ${{ vars.DEPLOY_URL }}',output:"Deploying with secret credentials...\n✓ Deployment successful!",hint:{en:"Never put passwords in your code — use GitHub Secrets instead!",fr:"Ne mets jamais de mots de passe dans ton code — utilise GitHub Secrets !",ar:"لا تضع أبدًا كلمات المرور في كودك — استخدم GitHub Secrets!"},tags:["actions","security"]},
+    {name:"Caching dependencies",desc:{en:"Speed up workflows by caching npm/pip/gradle dependencies.",fr:"Accélérer les workflows en mettant en cache les dépendances.",ar:"تسريع سير العمل بتخزين التبعيات مؤقتًا."},code:'steps:\n  - uses: actions/checkout@v4\n  - uses: actions/setup-node@v4\n    with:\n      node-version: 20\n      cache: "npm"\n  - run: npm ci\n  - run: npm test',output:"Cache restored from key: node-modules-abc123\n✓ Saved 45 seconds!",hint:{en:"Caching avoids re-downloading packages every time — pipelines run faster!",fr:"Le cache évite de re-télécharger les packages à chaque fois — plus rapide !",ar:"التخزين المؤقت يتجنب إعادة تحميل الحزم في كل مرة — أسرع!"},tags:["actions","performance"]},
+    {name:"Reusable workflows",desc:{en:"Create workflow templates that can be shared across repositories.",fr:"Créer des modèles de workflow réutilisables entre dépôts.",ar:"إنشاء قوالب سير عمل قابلة لإعادة الاستخدام بين المستودعات."},code:'# .github/workflows/reusable-test.yml\non:\n  workflow_call:\n    inputs:\n      node-version:\n        type: string\n        default: "20"\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ inputs.node-version }}\n      - run: npm test',output:"Reusable workflow called successfully!",hint:{en:"Write once, use everywhere — DRY applies to CI/CD too!",fr:"Écris une fois, utilise partout — DRY s'applique aussi au CI/CD !",ar:"اكتب مرة واستخدم في كل مكان — DRY ينطبق على CI/CD أيضًا!"},tags:["actions","advanced"]},
+  ]},
+  {id:"pages",icon:"📄",name:{en:"GitHub Pages",fr:"GitHub Pages",ar:"صفحات GitHub"},commands:[
+    {name:"Deploy static site",desc:{en:"Deploy a website directly from your GitHub repository.",fr:"Déployer un site web directement depuis ton dépôt GitHub.",ar:"نشر موقع ويب مباشرة من مستودع GitHub."},code:'# .github/workflows/deploy.yml\nname: Deploy to Pages\non:\n  push:\n    branches: [main]\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    permissions:\n      pages: write\n      id-token: write\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/upload-pages-artifact@v3\n        with:\n          path: .\n      - uses: actions/deploy-pages@v4',output:"✓ Deployed to https://user.github.io/project/",hint:{en:"GitHub Pages hosts your website for free — perfect for portfolios and projects!",fr:"GitHub Pages héberge ton site gratuitement — parfait pour les portfolios !",ar:"GitHub Pages يستضيف موقعك مجانًا — مثالي للمحافظ والمشاريع!"},tags:["pages","deploy"]},
+    {name:"Jekyll site",desc:{en:"Build and deploy a Jekyll blog on GitHub Pages automatically.",fr:"Construire et déployer un blog Jekyll sur GitHub Pages.",ar:"بناء ونشر مدونة Jekyll على GitHub Pages تلقائيًا."},code:'# Just push Jekyll files to main!\n# GitHub builds automatically.\n\n# _config.yml\ntitle: My Awesome Blog\ntheme: minima\nurl: "https://user.github.io"\nbaseurl: "/blog"',output:"Jekyll built successfully!\nSite deployed to https://user.github.io/blog/",hint:{en:"Jekyll is GitHub Pages' default static site generator — zero config needed!",fr:"Jekyll est le générateur de sites par défaut de GitHub Pages — zéro config !",ar:"Jekyll هو منشئ المواقع الافتراضي لـ GitHub Pages — لا حاجة لإعداد!"},tags:["pages","ssg"]},
+    {name:"Custom domain",desc:{en:"Connect your own domain name to GitHub Pages.",fr:"Connecter ton propre nom de domaine à GitHub Pages.",ar:"ربط اسم نطاقك الخاص بـ GitHub Pages."},code:'# 1. In your DNS provider:\n# A records: 185.199.108.153 (+ .109, .110, .111)\n# CNAME: user.github.io\n\n# 2. Create CNAME file in repo root:\necho "www.mysite.com" > CNAME\ngit add CNAME && git commit -m "Add custom domain"\ngit push\n\n# 3. Enable HTTPS in Settings → Pages',output:"Custom domain configured: www.mysite.com\n✓ HTTPS certificate provisioned",hint:{en:"GitHub gives you free HTTPS for custom domains too!",fr:"GitHub te donne aussi le HTTPS gratuit pour les domaines personnalisés !",ar:"GitHub يمنحك HTTPS مجاني للنطاقات المخصصة أيضًا!"},tags:["pages","domain"]},
+  ]},
+  {id:"issues",icon:"📋",name:{en:"Issues & Projects",fr:"Issues & Projets",ar:"المشكلات والمشاريع"},commands:[
+    {name:"Close issue from commit",desc:{en:"Reference issues in your commit messages to link them automatically.",fr:"Référencer les issues dans tes messages de commit pour les lier.",ar:"الإشارة إلى المشكلات في رسائل commit لربطها تلقائيًا."},code:'git commit -m "Fix navbar overflow\n\nCloses #42\nRelates to #38"',output:"[main abc1234] Fix navbar overflow\nIssue #42 will close when merged to main",hint:{en:"Use 'Closes #N' to auto-close an issue when the PR is merged!",fr:"Utilise 'Closes #N' pour fermer automatiquement une issue quand la PR est fusionnée !",ar:"استخدم 'Closes #N' لإغلاق مشكلة تلقائيًا عند دمج PR!"},tags:["issues","workflow"]},
+    {name:"Issue templates",desc:{en:"Create templates so people file consistent bug reports.",fr:"Créer des modèles pour des rapports de bugs cohérents.",ar:"إنشاء قوالب ليقدم الناس تقارير أخطاء متسقة."},code:'# .github/ISSUE_TEMPLATE/bug_report.md\n---\nname: Bug Report\nabout: Report a bug to help us improve\nlabels: bug, needs-triage\n---\n\n## Bug Description\n\n## Steps to Reproduce\n1. \n2. \n\n## Expected vs Actual Behavior\n\n## Screenshots',output:"Template created! Users will see it when opening new issues.",hint:{en:"Templates save time and make sure no important details are missed!",fr:"Les modèles font gagner du temps et assurent qu'aucun détail n'est oublié !",ar:"القوالب توفر الوقت وتضمن عدم فقدان أي تفاصيل مهمة!"},tags:["issues","templates"]},
+    {name:"gh issue create",desc:{en:"Create issues from the command line with GitHub CLI.",fr:"Créer des issues depuis la ligne de commande avec GitHub CLI.",ar:"إنشاء مشكلات من سطر الأوامر باستخدام GitHub CLI."},code:'gh issue create \\\n  --title "Navigation broken on mobile" \\\n  --body "The hamburger menu doesn\'t open on iOS" \\\n  --label "bug,priority:high" \\\n  --assignee @me',output:"Creating issue in user/project\n\nhttps://github.com/user/project/issues/5",hint:{en:"gh issue create is faster than opening the browser!",fr:"gh issue create est plus rapide qu'ouvrir le navigateur !",ar:"gh issue create أسرع من فتح المتصفح!"},tags:["github","productivity"]},
+    {name:"GitHub Projects",desc:{en:"Organize work with GitHub's built-in project boards.",fr:"Organiser le travail avec les tableaux de projet GitHub.",ar:"تنظيم العمل مع لوحات مشاريع GitHub المدمجة."},code:'# GitHub Projects (v2) — no code needed!\n# 1. Go to your profile → Projects → New Project\n# 2. Choose Board, Table, or Roadmap view\n# 3. Add issues and PRs as cards\n# 4. Create custom fields: Priority, Sprint, Size\n# 5. Use automations: "When PR merged → Done"',output:"Project board created with automated workflows!",hint:{en:"Projects v2 has table view, custom fields, and automations — like a mini Jira!",fr:"Projects v2 a une vue tableau, des champs personnalisés et des automatisations !",ar:"Projects v2 لديه عرض جدول وحقول مخصصة وأتمتة — مثل Jira مصغر!"},tags:["github","organization"]},
+  ]},
+  {id:"github-cli",icon:"⌨️",name:{en:"GitHub CLI (gh)",fr:"GitHub CLI (gh)",ar:"GitHub CLI (gh)"},commands:[
+    {name:"Install GitHub CLI",desc:{en:"Install the official GitHub command-line tool.",fr:"Installer l'outil de ligne de commande officiel de GitHub.",ar:"تثبيت أداة سطر الأوامر الرسمية من GitHub."},code:'# macOS:\nbrew install gh\n\n# Windows:\nwinget install GitHub.cli\n\n# Linux (Debian/Ubuntu):\nsudo apt install gh\n\n# Then authenticate:\ngh auth login',output:"✓ Logged in as yourname",hint:{en:"gh auth login walks you through authentication step by step!",fr:"gh auth login te guide à travers l'authentification étape par étape !",ar:"gh auth login يرشدك خلال المصادقة خطوة بخطوة!"},tags:["setup","github"]},
+    {name:"gh repo create",desc:{en:"Create a new GitHub repository from the terminal.",fr:"Créer un nouveau dépôt GitHub depuis le terminal.",ar:"إنشاء مستودع GitHub جديد من الطرفية."},code:'gh repo create my-project \\\n  --public \\\n  --description "My awesome project" \\\n  --clone',output:"✓ Created repository user/my-project on GitHub\n✓ Cloned repository",hint:{en:"Create AND clone in one command — no browser needed!",fr:"Créer ET cloner en une commande — pas besoin de navigateur !",ar:"إنشاء واستنساخ في أمر واحد — لا حاجة للمتصفح!"},tags:["github","repo"]},
+    {name:"gh repo fork",desc:{en:"Fork a repository and clone it in one step.",fr:"Forker un dépôt et le cloner en une étape.",ar:"عمل fork لمستودع واستنساخه في خطوة واحدة."},code:"gh repo fork user/awesome-project --clone",output:"✓ Created fork yourname/awesome-project\n✓ Cloned fork",hint:{en:"Forking creates your own copy so you can contribute to others' projects!",fr:"Forker crée ta propre copie pour contribuer aux projets des autres !",ar:"Fork ينشئ نسختك الخاصة لتتمكن من المساهمة في مشاريع الآخرين!"},tags:["github","opensource"]},
+    {name:"gh browse",desc:{en:"Open the current repository in your web browser.",fr:"Ouvrir le dépôt actuel dans ton navigateur web.",ar:"فتح المستودع الحالي في متصفح الويب."},code:"gh browse\ngh browse --issues\ngh browse --pulls\ngh browse --settings",output:"Opening github.com/user/project in your browser...",hint:{en:"Jump to issues, PRs, or settings without typing the URL!",fr:"Accède aux issues, PRs ou paramètres sans taper l'URL !",ar:"انتقل إلى المشكلات أو PRs أو الإعدادات دون كتابة URL!"},tags:["github","productivity"]},
+    {name:"gh gist",desc:{en:"Create and manage code snippets (Gists) from the terminal.",fr:"Créer et gérer des extraits de code (Gists) depuis le terminal.",ar:"إنشاء وإدارة مقتطفات الكود (Gists) من الطرفية."},code:'gh gist create helper.js --public\ngh gist list\ngh gist view abc123',output:"Creating gist with 1 file\n\nhttps://gist.github.com/user/abc123",hint:{en:"Gists are like mini repositories — great for sharing code snippets!",fr:"Les Gists sont comme des mini dépôts — parfaits pour partager du code !",ar:"Gists مثل مستودعات صغيرة — رائعة لمشاركة مقتطفات الكود!"},tags:["github","sharing"]},
+  ]},
+  {id:"security",icon:"🔒",name:{en:"Security & Settings",fr:"Sécurité & Paramètres",ar:"الأمان والإعدادات"},commands:[
+    {name:"Dependabot",desc:{en:"Automatically get PRs to update vulnerable dependencies.",fr:"Recevoir automatiquement des PRs pour mettre à jour les dépendances vulnérables.",ar:"الحصول تلقائيًا على PRs لتحديث التبعيات المعرضة للخطر."},code:'# .github/dependabot.yml\nversion: 2\nupdates:\n  - package-ecosystem: "npm"\n    directory: "/"\n    schedule:\n      interval: "weekly"\n  - package-ecosystem: "github-actions"\n    directory: "/"\n    schedule:\n      interval: "weekly"',output:"Dependabot created PR:\n  Bump lodash from 4.17.20 to 4.17.21",hint:{en:"Dependabot watches your dependencies and creates PRs when updates are available!",fr:"Dependabot surveille tes dépendances et crée des PRs quand des mises à jour sont disponibles !",ar:"Dependabot يراقب تبعياتك وينشئ PRs عند توفر تحديثات!"},tags:["security","automation"]},
+    {name:"Branch protection",desc:{en:"Protect important branches from accidental changes.",fr:"Protéger les branches importantes des changements accidentels.",ar:"حماية الفروع المهمة من التغييرات العرضية."},code:'# Settings → Branches → Add rule\n# Branch name pattern: main\n# ✓ Require pull request before merging\n# ✓ Require approvals (1+)\n# ✓ Require status checks to pass\n# ✓ Require conversation resolution\n# ✓ Do not allow bypassing',output:"Branch protection rule created for 'main'\nDirect pushes blocked. Pull requests required.",hint:{en:"Force everyone (including you!) to use pull requests for main!",fr:"Oblige tout le monde (y compris toi !) à utiliser des pull requests pour main !",ar:"أجبر الجميع (بما فيهم أنت!) على استخدام طلبات السحب لـ main!"},tags:["security","branches"]},
+    {name:"Secret scanning",desc:{en:"GitHub automatically detects accidentally committed secrets.",fr:"GitHub détecte automatiquement les secrets commités par erreur.",ar:"GitHub يكتشف تلقائيًا الأسرار المُرسلة بالخطأ."},code:'# Automatically enabled on public repos!\n# For private repos:\n# Settings → Code security → Secret scanning → Enable\n\n# Push protection blocks commits containing secrets:\ngit push\n# ! [remote rejected] Push blocked:\n#   API key detected in config.js line 42',output:"⚠ Secret scanning alert:\n  GitHub token detected in config.js\n  Secret has been revoked automatically.",hint:{en:"GitHub catches API keys, tokens, and passwords before they go public!",fr:"GitHub attrape les clés API, tokens et mots de passe avant qu'ils ne soient publics !",ar:"GitHub يلتقط مفاتيح API والتوكنات وكلمات المرور قبل نشرها!"},tags:["security","essential"]},
+    {name:"CODEOWNERS",desc:{en:"Automatically assign reviewers based on which files are changed.",fr:"Assigner automatiquement des réviseurs selon les fichiers modifiés.",ar:"تعيين المراجعين تلقائيًا بناءً على الملفات المُعدلة."},code:'# .github/CODEOWNERS\n\n# Default owners for everything\n*       @team-lead\n\n# Frontend team owns these\n/src/components/  @frontend-team\n/src/styles/      @frontend-team\n\n# Backend team\n/api/             @backend-team\n/database/        @dba-team',output:"PR #5 automatically requested review from:\n  @frontend-team (src/components/ changed)",hint:{en:"CODEOWNERS ensures the right people review the right code!",fr:"CODEOWNERS assure que les bonnes personnes révisent le bon code !",ar:"CODEOWNERS يضمن أن الأشخاص المناسبين يراجعون الكود المناسب!"},tags:["security","workflow"]},
+  ]},
+  {id:"config",icon:"⚙️",name:{en:"Git Config & SSH",fr:"Config Git & SSH",ar:"إعدادات Git و SSH"},commands:[
+    {name:"git config",desc:{en:"Set your name and email for Git commits.",fr:"Définir ton nom et email pour les commits Git.",ar:"تعيين اسمك وبريدك الإلكتروني لـ commits Git."},code:'git config --global user.name "Your Name"\ngit config --global user.email "you@email.com"\ngit config --list',output:"user.name=Your Name\nuser.email=you@email.com\ncore.editor=code --wait",hint:{en:"Set this up once and every commit will have your identity!",fr:"Configure-le une fois et chaque commit aura ton identité !",ar:"اضبط هذا مرة واحدة وكل commit سيحمل هويتك!"},tags:["setup","essential"]},
+    {name:"SSH key setup",desc:{en:"Generate an SSH key to securely connect to GitHub without passwords.",fr:"Générer une clé SSH pour se connecter à GitHub sans mot de passe.",ar:"إنشاء مفتاح SSH للاتصال بـ GitHub بأمان بدون كلمات مرور."},code:'ssh-keygen -t ed25519 -C "you@email.com"\ncat ~/.ssh/id_ed25519.pub\n# Copy output to GitHub → Settings → SSH Keys → New SSH Key',output:"Generating public/private ed25519 key pair.\nYour public key has been saved in /home/user/.ssh/id_ed25519.pub",hint:{en:"SSH keys are like a digital handshake — GitHub trusts your computer!",fr:"Les clés SSH sont comme une poignée de main numérique — GitHub fait confiance à ton ordi !",ar:"مفاتيح SSH مثل مصافحة رقمية — GitHub يثق بجهازك!"},tags:["setup","security"]},
+    {name:"Test SSH connection",desc:{en:"Verify your SSH key works with GitHub.",fr:"Vérifier que ta clé SSH fonctionne avec GitHub.",ar:"التحقق من أن مفتاح SSH يعمل مع GitHub."},code:"ssh -T git@github.com",output:"Hi yourname! You've successfully authenticated, but GitHub does\nnot provide shell access.",hint:{en:"If you see your username, the SSH key is set up correctly!",fr:"Si tu vois ton nom d'utilisateur, la clé SSH est bien configurée !",ar:"إذا رأيت اسم المستخدم، فمفتاح SSH مُعد بشكل صحيح!"},tags:["setup","verification"]},
+    {name:".gitignore",desc:{en:"Tell Git which files to ignore and not track.",fr:"Dire à Git quels fichiers ignorer et ne pas suivre.",ar:"إخبار Git بالملفات التي يجب تجاهلها وعدم تتبعها."},code:'# .gitignore\nnode_modules/\n.env\n*.log\ndist/\n.DS_Store\n__pycache__/\n*.pyc\n.idea/\n.vscode/',output:"Files matching .gitignore patterns are now invisible to git!",hint:{en:"Never commit node_modules or .env files — they don't belong in Git!",fr:"Ne commite jamais node_modules ou .env — ils n'ont pas leur place dans Git !",ar:"لا ترسل أبدًا node_modules أو .env — ليس مكانها في Git!"},tags:["setup","essential"]},
+  ]},
+  {id:"advanced",icon:"🧪",name:{en:"Advanced Git",fr:"Git Avancé",ar:"Git المتقدم"},commands:[
+    {name:"git bisect",desc:{en:"Find which commit introduced a bug using binary search.",fr:"Trouver quel commit a introduit un bug avec la recherche binaire.",ar:"إيجاد أي commit أدخل خطأ باستخدام البحث الثنائي."},code:"git bisect start\ngit bisect bad\ngit bisect good abc1234\n# Git checks out middle commits, you test:\ngit bisect good  # or 'git bisect bad'\ngit bisect reset",output:"Bisecting: 12 revisions left to test\n[def5678] Commit message here...\n---\nabc1234 is the first bad commit",hint:{en:"Bisect finds the exact broken commit in O(log n) steps — like a detective!",fr:"Bisect trouve le commit cassé exact en O(log n) étapes — comme un détective !",ar:"Bisect يجد commit المكسور بالضبط في خطوات O(log n) — مثل المحقق!"},tags:["advanced","debugging"]},
+    {name:"git reflog",desc:{en:"See the full history of where HEAD has been — your safety net!",fr:"Voir l'historique complet de HEAD — ton filet de sécurité !",ar:"رؤية التاريخ الكامل لمكان HEAD — شبكة أمانك!"},code:"git reflog",output:"abc1234 HEAD@{0}: commit: Fix login\ndef5678 HEAD@{1}: checkout: moving from feature to main\n789abcd HEAD@{2}: rebase: checkout main\naaa1111 HEAD@{3}: commit: Add signup form",hint:{en:"Accidentally deleted a branch? Reflog remembers EVERYTHING for 30 days!",fr:"Tu as supprimé une branche par accident ? Reflog se souvient de TOUT pendant 30 jours !",ar:"حذفت فرعًا بالخطأ؟ Reflog يتذكر كل شيء لمدة 30 يومًا!"},tags:["advanced","recovery"]},
+    {name:"git reset",desc:{en:"Undo commits by moving HEAD backward.",fr:"Annuler des commits en reculant HEAD.",ar:"التراجع عن commits بتحريك HEAD للخلف."},code:"git reset --soft HEAD~1  # undo commit, keep staged\ngit reset --mixed HEAD~1 # undo commit, unstage\ngit reset --hard HEAD~1  # undo commit, DELETE changes",output:"HEAD is now at def5678 Previous commit message",hint:{en:"--soft keeps your work, --hard destroys it. Choose wisely!",fr:"--soft garde ton travail, --hard le détruit. Choisis bien !",ar:"--soft يحتفظ بعملك، --hard يدمره. اختر بحكمة!"},tags:["advanced","undo"]},
+    {name:"git tag",desc:{en:"Create named bookmarks for important commits like releases.",fr:"Créer des signets nommés pour les commits importants comme les releases.",ar:"إنشاء إشارات مسماة للـ commits المهمة مثل الإصدارات."},code:'git tag v1.0.0\ngit tag -a v1.0.0 -m "First release"\ngit push origin --tags',output:"To https://github.com/user/project.git\n * [new tag]  v1.0.0 -> v1.0.0",hint:{en:"Tags + GitHub Releases = downloadable versions of your project!",fr:"Tags + GitHub Releases = versions téléchargeables de ton projet !",ar:"Tags + GitHub Releases = نسخ قابلة للتحميل من مشروعك!"},tags:["release","versioning"]},
+    {name:"Interactive rebase",desc:{en:"Rewrite commit history — squash, reword, reorder commits.",fr:"Réécrire l'historique — écraser, reformuler, réordonner.",ar:"إعادة كتابة تاريخ commits — ضغط، إعادة صياغة، إعادة ترتيب."},code:"git rebase -i HEAD~3\n# In the editor:\n# pick abc1234 Add feature\n# squash def5678 Fix typo\n# reword 789abcd Update docs",output:"Successfully rebased and updated refs/heads/main.\n3 commits squashed into 1.",hint:{en:"Squash messy commits into one clean commit before merging!",fr:"Écrase les commits désordonnés en un commit propre avant de fusionner !",ar:"اضغط commits الفوضوية في commit واحد نظيف قبل الدمج!"},tags:["advanced","cleanup"]},
+  ]},
+  {id:"github-features",icon:"✨",name:{en:"GitHub Features",fr:"Fonctionnalités GitHub",ar:"ميزات GitHub"},commands:[
+    {name:"GitHub Codespaces",desc:{en:"Launch a full VS Code environment in the cloud from any repo.",fr:"Lancer un environnement VS Code complet dans le cloud.",ar:"تشغيل بيئة VS Code كاملة في السحابة من أي مستودع."},code:'# From any GitHub repo:\n# Click "Code" → "Codespaces" → "Create codespace"\n\n# Or from the CLI:\ngh codespace create --repo user/project\ngh codespace list\ngh codespace code  # opens in VS Code',output:"Codespace ready! Opening VS Code in browser...",hint:{en:"Codespaces gives you a full dev environment in seconds — no setup needed!",fr:"Codespaces te donne un environnement de dev complet en secondes !",ar:"Codespaces يمنحك بيئة تطوير كاملة في ثوانٍ — لا حاجة لإعداد!"},tags:["github","cloud"]},
+    {name:"GitHub Copilot",desc:{en:"AI pair programmer that suggests code as you type.",fr:"Programmeur IA qui suggère du code pendant que tu tapes.",ar:"مبرمج ذكاء اصطناعي يقترح الكود أثناء الكتابة."},code:'# In VS Code with Copilot extension:\n# Just start typing and Copilot suggests!\n\n# Example — type a comment:\n# function to calculate fibonacci\n# Copilot auto-suggests:\nfunction fibonacci(n) {\n  if (n <= 1) return n;\n  return fibonacci(n - 1) + fibonacci(n - 2);\n}',output:"Copilot suggestion accepted! ✓",hint:{en:"Copilot learns from context — the better your comments, the better its suggestions!",fr:"Copilot apprend du contexte — meilleurs sont tes commentaires, meilleures sont ses suggestions !",ar:"Copilot يتعلم من السياق — كلما كانت تعليقاتك أفضل، كانت اقتراحاته أفضل!"},tags:["ai","productivity"]},
+    {name:"README & Markdown",desc:{en:"Create a beautiful project README with GitHub-flavored Markdown.",fr:"Créer un beau README avec le Markdown de GitHub.",ar:"إنشاء README جميل مع Markdown الخاص بـ GitHub."},code:'# My Project 🚀\n\n> A short description of what it does\n\n## Installation\n```bash\nnpm install my-project\n```\n\n## Usage\n```js\nimport { hello } from "my-project";\nhello("world");\n```\n\n## License\nMIT',output:"README.md rendered beautifully on GitHub!",hint:{en:"A good README is the first thing people see — make it count!",fr:"Un bon README est la première chose que les gens voient — soigne-le !",ar:"README الجيد هو أول ما يراه الناس — اجعله مميزًا!"},tags:["docs","essential"]},
+    {name:"GitHub Releases",desc:{en:"Package and publish versioned releases of your project.",fr:"Empaqueter et publier des versions de ton projet.",ar:"تعبئة ونشر إصدارات من مشروعك."},code:'# From CLI:\ngh release create v1.0.0 \\\n  --title "v1.0.0 — First Release" \\\n  --notes "Initial stable release with login and dashboard" \\\n  ./dist/app.zip\n\n# Or use GitHub UI:\n# Releases → Draft a new release → Choose tag',output:"✓ Release v1.0.0 published\n  Assets: app.zip (2.4 MB)",hint:{en:"Releases create downloadable archives — users can grab your code easily!",fr:"Les releases créent des archives téléchargeables — les utilisateurs peuvent facilement récupérer ton code !",ar:"الإصدارات تنشئ أرشيفات قابلة للتحميل — يمكن للمستخدمين الحصول على كودك بسهولة!"},tags:["github","release"]},
+  ]},
+];
+
+const BADGES=[
+  {icon:"🌱",name:{en:"First Commit",fr:"Premier Commit",ar:"أول Commit"},req:{en:"Visit 1 command",fr:"Visite 1 commande",ar:"زُر أمرًا واحدًا"},threshold:1},
+  {icon:"🌿",name:{en:"Branch Explorer",fr:"Explorateur de Branches",ar:"مستكشف الفروع"},req:{en:"Visit 10 commands",fr:"Visite 10 commandes",ar:"زُر 10 أوامر"},threshold:10},
+  {icon:"🔀",name:{en:"PR Master",fr:"Maître des PR",ar:"سيد PR"},req:{en:"Visit 25 commands",fr:"Visite 25 commandes",ar:"زُر 25 أمرًا"},threshold:25},
+  {icon:"🚀",name:{en:"Actions Pro",fr:"Pro des Actions",ar:"محترف Actions"},req:{en:"Visit 40 commands",fr:"Visite 40 commandes",ar:"زُر 40 أمرًا"},threshold:40},
+  {icon:"🐙",name:{en:"GitHub Hero",fr:"Héros GitHub",ar:"بطل GitHub"},req:{en:"Visit all commands",fr:"Visite toutes les commandes",ar:"زُر كل الأوامر"},threshold:999},
+  {icon:"💻",name:{en:"Terminal Hacker",fr:"Hacker Terminal",ar:"هاكر الطرفية"},req:{en:"Run 5 terminal commands",fr:"Lance 5 commandes terminal",ar:"شغّل 5 أوامر طرفية"},threshold:-5},
+  {icon:"🔍",name:{en:"Code Detective",fr:"Détective du Code",ar:"محقق الكود"},req:{en:"Try git bisect",fr:"Essaie git bisect",ar:"جرّب git bisect"},threshold:-1},
+  {icon:"🛡️",name:{en:"Security Guard",fr:"Garde de Sécurité",ar:"حارس الأمان"},req:{en:"Visit all security commands",fr:"Visite toutes les commandes sécurité",ar:"زُر كل أوامر الأمان"},threshold:-2},
+];
+
+function init(){
+  let t=0;CATEGORIES.forEach(c=>t+=c.commands.length);BADGES[4].threshold=t;
+  document.getElementById('totalCmds').textContent=t;
+  document.getElementById('totalCats').textContent=CATEGORIES.length;
+  document.getElementById('totalBadges').textContent=BADGES.length;
+  buildSidebar();buildSections();buildBadges();setLang('en');showSection(CATEGORIES[0].id);
+}
+
+function buildSidebar(){
+  const nav=document.getElementById('sidebarNav');
+  let h='<div class="nav-section-title" data-i18n="categories">CATEGORIES</div>';
+  CATEGORIES.forEach(c=>{h+=`<button class="nav-item" onclick="showSection('${c.id}')" data-nav="${c.id}"><span class="icon">${c.icon}</span><span data-i18n="cat_${c.id}">${c.name.en}</span><span class="badge">${c.commands.length}</span></button>`;});
+  nav.innerHTML=h;
+}
+
+function buildSections(){
+  const container=document.getElementById('sectionsContainer');let h='';
+  CATEGORIES.forEach((cat,ci)=>{
+    h+=`<section class="section" data-section="${cat.id}"><div class="section-header"><span class="section-icon">${cat.icon}</span><span class="section-title" data-i18n="cat_${cat.id}">${cat.name.en}</span><span class="section-count">${cat.commands.length}</span></div><div class="cards-grid">`;
+    cat.commands.forEach((cmd,i)=>{
+      const id=`${cat.id}-${i}`,col=`var(--cat-${(ci%12)+1})`;
+      h+=`<div class="cmd-card" data-cmd-id="${id}" onclick="visitCmd('${id}')"><div class="card-header"><div class="card-icon" style="background:${col}22;color:${col}">${cat.icon}</div><div class="card-title">${cmd.name}</div></div><div class="card-desc" data-i18n="cmd_${id}_desc">${cmd.desc.en}</div><div class="cmd-code"><span class="prompt">$</span> ${escapeHtml(cmd.code)}<button class="copy-btn" onclick="event.stopPropagation();copyCode(this,'${escapeAttr(cmd.code)}')" data-i18n="copy_btn">Copy</button></div>${cmd.output?`<div class="card-output"><strong>Output:</strong><br>${escapeHtml(cmd.output)}</div>`:''}<div class="card-desc" style="font-style:italic;color:var(--accent)" data-i18n="cmd_${id}_hint">${cmd.hint.en}</div><div class="card-tags">${cmd.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="card-actions"><button class="try-btn" onclick="event.stopPropagation();tryInTerminal('${escapeAttr(cmd.code.split('\\n')[0])}')" data-i18n="try_btn">▶ Try it</button></div></div>`;
+    });
+    h+='</div></section>';
+  });
+  container.innerHTML=h;
+}
+
+function buildBadges(){
+  const g=document.getElementById('badgesGrid');let h='';
+  BADGES.forEach((b,i)=>{h+=`<div class="badge-card" id="badge-${i}"><div class="badge-icon">${b.icon}</div><div class="badge-name" data-i18n="badge_${i}_name">${b.name.en}</div><div class="badge-req" data-i18n="badge_${i}_req">${b.req.en}</div></div>`;});
+  g.innerHTML=h;
+}
+
+function showSection(id){
+  document.querySelectorAll('[data-section]').forEach(s=>s.classList.remove('visible'));
+  const s=document.querySelector(`[data-section="${id}"]`);if(s)s.classList.add('visible');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const n=document.querySelector(`[data-nav="${id}"]`);if(n)n.classList.add('active');
+  if(window.innerWidth<=900)document.getElementById('sidebar').classList.remove('open');
+}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+function cycleTheme(){currentTheme=(currentTheme+1)%THEMES.length;document.body.setAttribute('data-theme',THEMES[currentTheme])}
+
+function setLang(lang){
+  currentLang=lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.documentElement.lang=lang;
+  const s=I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(s[k])el.innerHTML=s[k];});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const k=el.dataset.i18nPlaceholder;if(s[k])el.placeholder=s[k];});
+  CATEGORIES.forEach(cat=>{document.querySelectorAll(`[data-i18n="cat_${cat.id}"]`).forEach(el=>{el.textContent=cat.name[lang]||cat.name.en;});
+    cat.commands.forEach((cmd,i)=>{const id=`${cat.id}-${i}`;
+      document.querySelectorAll(`[data-i18n="cmd_${id}_desc"]`).forEach(el=>{el.textContent=cmd.desc[lang]||cmd.desc.en;});
+      document.querySelectorAll(`[data-i18n="cmd_${id}_hint"]`).forEach(el=>{el.textContent=cmd.hint[lang]||cmd.hint.en;});
+    });
+  });
+  BADGES.forEach((b,i)=>{document.querySelectorAll(`[data-i18n="badge_${i}_name"]`).forEach(el=>{el.textContent=b.name[lang]||b.name.en;});
+    document.querySelectorAll(`[data-i18n="badge_${i}_req"]`).forEach(el=>{el.textContent=b.req[lang]||b.req.en;});});
+}
+
+function visitCmd(id){visitedCmds.add(id);updateQuest();checkBadges();}
+function updateQuest(){let t=0;CATEGORIES.forEach(c=>t+=c.commands.length);const p=Math.round((visitedCmds.size/t)*100);document.getElementById('questFill').style.width=p+'%';document.getElementById('questLabel').textContent=`${visitedCmds.size} / ${t}`;}
+function checkBadges(){const c=visitedCmds.size;BADGES.forEach((b,i)=>{const card=document.getElementById(`badge-${i}`);if(!card)return;if(b.threshold>0&&c>=b.threshold)card.classList.add('earned');});}
+function copyCode(btn,code){code=code.replace(/\\n/g,'\n');navigator.clipboard.writeText(code).then(()=>{const o=btn.textContent;btn.textContent=I18N[currentLang]?.copied||'Copied!';btn.style.background='var(--success)';btn.style.color='#fff';setTimeout(()=>{btn.textContent=o;btn.style.background='';btn.style.color='';},1500);});}
+function tryInTerminal(cmd){showSection('terminal');const i=document.getElementById('terminalInput');i.value=cmd;i.focus();}
+function filterCards(q){q=q.toLowerCase().trim();CATEGORIES.forEach(cat=>{const sec=document.querySelector(`[data-section="${cat.id}"]`);if(!sec)return;sec.querySelectorAll('.cmd-card').forEach((card,i)=>{const cmd=cat.commands[i];const s=(cmd.name+' '+cmd.desc.en+' '+cmd.tags.join(' ')).toLowerCase();card.style.display=(!q||s.includes(q))?'':'none';});});}
+
+const TCMDS={
+  help:()=>`Available commands:\n  git init, git clone, git status, git add, git commit,\n  git push, git pull, git branch, git checkout, git merge,\n  git log, git diff, git stash, git tag, git remote, git reflog,\n  git bisect, git reset, git config, gh pr list, gh repo create,\n  help, clear, whoami, pwd, date, fortune, cowsay <text>`,
+  clear:()=>'__CLEAR__',whoami:()=>'github-kid 🐙',pwd:()=>'/home/github-kid/my-awesome-project',date:()=>new Date().toLocaleString(),
+  fortune:()=>{const f=["🐙 An octocat once said: 'Always commit before you quit!'","💡 The best time to git push was yesterday. The second best is now.","🌿 Branch early, branch often, merge with confidence!","🔀 A merge conflict a day keeps boredom away!","🚀 Your GitHub Actions workflow will pass... eventually.","📦 Remember: git add . is both powerful and dangerous!","🔒 The secrets you don't commit are the secrets that stay secret.","🏷️ Tag your releases like you tag your friends — with purpose!","💻 There are only two hard things: cache invalidation, naming branches, and off-by-one errors.","🐙 GitHub tip: Press '.' on any repo to open the Web Editor!","🌱 Every expert was once a beginner who typed 'git init'.","🔍 When in doubt, git status it out!"];return f[Math.floor(Math.random()*f.length)]},
+  'git init':()=>'Initialized empty Git repository in /home/github-kid/my-awesome-project/.git/',
+  'git status':()=>"On branch main\nYour branch is up to date with 'origin/main'.\n\nChanges not staged for commit:\n  modified:   README.md\n\nUntracked files:\n  new-feature.js\n\nno changes added to commit",
+  'git branch':()=>'* main\n  feature-login\n  bugfix-header\n  dev',
+  'git log':()=>'abc1234 (HEAD -> main) Fix navigation bug\ndef5678 Add user authentication\n789abcd Update README with setup instructions\naaa1111 Initial commit - Hello GitHub! 🐙',
+  'git remote':()=>'origin  https://github.com/github-kid/my-awesome-project.git (fetch)\norigin  https://github.com/github-kid/my-awesome-project.git (push)',
+  'git remote -v':()=>'origin  https://github.com/github-kid/my-awesome-project.git (fetch)\norigin  https://github.com/github-kid/my-awesome-project.git (push)',
+  'git diff':()=>"diff --git a/README.md b/README.md\n--- a/README.md\n+++ b/README.md\n@@ -1,3 +1,5 @@\n # My Awesome Project\n+\n+🐙 Built with GitHub!\n \n A cool project for learning Git.",
+  'git stash':()=>'Saved working directory and index state WIP on main: abc1234 Fix navigation bug',
+  'git stash list':()=>'stash@{0}: WIP on main: abc1234 Fix navigation bug',
+  'git stash pop':()=>'On branch main\nChanges not staged for commit:\n  modified:   README.md\nDropped refs/stash@{0}',
+  'git config --list':()=>'user.name=GitHub Kid\nuser.email=kid@github.com\ncore.editor=code --wait\ninit.defaultBranch=main',
+  'git tag':()=>'v0.1.0\nv0.2.0\nv1.0.0',
+  'git reflog':()=>'abc1234 HEAD@{0}: commit: Fix navigation bug\ndef5678 HEAD@{1}: merge feature-login: Fast-forward\n789abcd HEAD@{2}: checkout: moving from feature-login to main\nbbb2222 HEAD@{3}: commit: Add login form\n789abcd HEAD@{4}: checkout: moving from main to feature-login',
+  'gh pr list':()=>'#3  Fix navbar overflow     feature-nav    OPEN\n#2  Add dark mode            feature-dark   OPEN\n#1  Add login page           feature-login  MERGED',
+  'gh repo create':()=>'✓ Created repository github-kid/new-project on GitHub\n✓ Cloned repository',
+  'gh browse':()=>'Opening github.com/github-kid/my-awesome-project in your browser...',
+};
+
+function handleTerminal(e){
+  if(e.key==='Enter'){
+    const inp=document.getElementById('terminalInput'),body=document.getElementById('terminalBody'),cmd=inp.value.trim();
+    if(!cmd)return;termHistory.push(cmd);termHistIdx=termHistory.length;
+    const inputLine=body.querySelector('.terminal-input-line');
+    const echo=document.createElement('div');echo.className='terminal-line';echo.innerHTML=`<span style="color:var(--terminal-prompt)">github-kid $</span> ${escapeHtml(cmd)}`;body.insertBefore(echo,inputLine);
+    let output;const cl=cmd.toLowerCase();
+    if(TCMDS[cl])output=typeof TCMDS[cl]==='function'?TCMDS[cl]():TCMDS[cl];
+    else if(cl.startsWith('cowsay ')){const t=cmd.substring(7),l=t.length;output=` ${'_'.repeat(l+2)}\n< ${t} >\n ${'‾'.repeat(l+2)}\n        \\   ^__^\n         \\  (oo)\\_______\n            (__)\\       )\\/\\\n                ||----w |\n                ||     ||`;}
+    else if(cl.startsWith('git add'))output='✓ Files staged for commit.';
+    else if(cl.startsWith('git commit'))output='[main ccc3333] Your commit message\n 1 file changed, 5 insertions(+)';
+    else if(cl.startsWith('git push'))output='Enumerating objects: 5, done.\nWriting objects: 100% (3/3), 425 bytes\nTo https://github.com/github-kid/project.git\n   abc1234..ccc3333  main -> main';
+    else if(cl.startsWith('git pull'))output='Already up to date.';
+    else if(cl.startsWith('git checkout')||cl.startsWith('git switch')){const b=cmd.split(/\s+/).pop();output=`Switched to branch '${b}'`;}
+    else if(cl.startsWith('git merge')){const b=cmd.split(/\s+/).pop();output=`Updating abc1234..def5678\nFast-forward\n  ${b}.js | 10 ++++++++++\n  1 file changed, 10 insertions(+)`;}
+    else if(cl.startsWith('git clone'))output="Cloning into 'project'...\nremote: Enumerating objects: 42, done.\nReceiving objects: 100% (42/42), done.";
+    else if(cl.startsWith('git bisect')){output='Bisecting: 6 revisions left to test after this (roughly 3 steps)\n[def5678] Commit to test...';document.getElementById('badge-6')?.classList.add('earned');}
+    else if(cl==='clear'||output==='__CLEAR__'){body.innerHTML='';const ni=document.createElement('div');ni.className='terminal-input-line';ni.innerHTML='<span class="terminal-prompt-text">github-kid $</span><input class="terminal-input" id="terminalInput" autofocus spellcheck="false" onkeydown="handleTerminal(event)">';body.appendChild(ni);document.getElementById('terminalInput').focus();return;}
+    else output=`bash: ${cmd.split(' ')[0]}: command not found\nType 'help' for available commands.`;
+    if(output&&output!=='__CLEAR__'){const o=document.createElement('div');o.className='terminal-line output';o.style.whiteSpace='pre-wrap';o.textContent=output;body.insertBefore(o,inputLine);}
+    const sp=document.createElement('div');sp.className='terminal-line';sp.innerHTML='&nbsp;';body.insertBefore(sp,inputLine);
+    inp.value='';body.scrollTop=body.scrollHeight;
+    terminalCmdCount++;if(terminalCmdCount>=5)document.getElementById('badge-5')?.classList.add('earned');
+  }else if(e.key==='ArrowUp'){e.preventDefault();if(termHistIdx>0){termHistIdx--;document.getElementById('terminalInput').value=termHistory[termHistIdx];}}
+  else if(e.key==='ArrowDown'){e.preventDefault();if(termHistIdx<termHistory.length-1){termHistIdx++;document.getElementById('terminalInput').value=termHistory[termHistIdx];}else{termHistIdx=termHistory.length;document.getElementById('terminalInput').value='';}}
+}
+
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function escapeAttr(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n')}
+init();
+</script>
+</body>
+</html>
